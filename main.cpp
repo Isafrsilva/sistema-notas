@@ -50,5 +50,23 @@ for (int i = 0; i < qtdAlunos; i++)
     cout << "  " << i + 1 << ". " << nomes[i] << endl;  
 }
 
+cout << "\n==== RELATÓRIO ====" << endl;
+int aprovados = 0, recuperação = 0, reprovados = 0; 
+for (int i = 0; i < qtdAlunos; i++) {
+    cout << nomes[i] << " - Média: " << media[i] << " - ";
+    if (media[i] >= 7) {
+        cout << "Aprovados" << endl; 
+        aprovados++;
+ }else if (media[i] >= 5){
+    cout << "Recuperação" << endl; 
+    recuperação++; 
+ }
+    else{
+        cout << "Reprovado" << endl;
+        reprovados++;
+    }
+}
+cout << "\nResumo: " << aprovados << "Aporvados, " << recuperação << "Recuperação, " << reprovados << "reprovados."; 
+
     return 0; 
 }
