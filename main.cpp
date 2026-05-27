@@ -14,12 +14,32 @@ SetConsoleOutputCP(65001);
     float notas[20][10];
     float media[20];
     int qntDisciplinas;
+    int opcaoInicial;
 
     // Procesamento
     // LEITURA DE ALUNOS (Commit 1)
     cout << "==== SISTEMA DE NOTAS v4.0 ====" << endl;
+cout<< "1 - Novo relatório" << endl;
+cout << "2- Ver relatório" << endl; 
+cout << "Escolher uma opção: " << endl;
+cin >> opcaoInicial;
 
-    do
+//Leitura de arquivo
+if (opcaoInicial == 2) {
+ifstream leitura("relatório.txt");
+if (leitura.is_open()){
+    string linha;
+    cout << "\n";
+    while (getline(leitura, linha)){
+        cout << linha << endl; 
+    }
+    leitura.close();
+}else {
+    cout << "Nenhum relatório encontrado." << endl; 
+}
+}
+
+ do
     {
         cout << "Quantidade de alunos (1-20): ";
         cin >> qtdAlunos;
