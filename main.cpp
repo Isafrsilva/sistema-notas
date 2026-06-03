@@ -6,7 +6,7 @@ using namespace std;
 
 int main()
 {
-SetConsoleOutputCP(65001);
+    SetConsoleOutputCP(65001);
 
     // Entrada (declarar variaveis)
     string nomes[20];
@@ -18,28 +18,47 @@ SetConsoleOutputCP(65001);
 
     // Procesamento
     // LEITURA DE ALUNOS (Commit 1)
-    cout << "==== SISTEMA DE NOTAS v4.0 ====" << endl;
-cout<< "1 - Novo relatório" << endl;
-cout << "2- Ver relatório" << endl; 
-cout << "Escolher uma opção: " << endl;
-cin >> opcaoInicial;
+    cout << "==== SISTEMA DE NOTAS v4.1 ====" << endl;
+    cout << "1 - Novo relatório" << endl;
+    cout << "2 - Ver relatório" << endl;
+    cout << "3 - Sobre o sistema " << endl;
+    cout << "Escolher uma opção: " << endl;
+    cin >> opcaoInicial;
 
-//Leitura de arquivo
-if (opcaoInicial == 2) {
-ifstream leitura("relatório.txt");
-if (leitura.is_open()){
-    string linha;
-    cout << "\n";
-    while (getline(leitura, linha)){
-        cout << linha << endl; 
-    }
-    leitura.close();
-}else {
-    cout << "Nenhum relatório encontrado." << endl; 
-}
-}
+    do
+    {
+        // Leitura de arquivo
+        if (opcaoInicial == 2)
+        {
+            ifstream leitura("relatório.txt");
+            if (leitura.is_open())
+            {
+                string linha;
+                cout << "\n";
+                while (getline(leitura, linha))
+                {
+                    cout << linha << endl;
+                }
+                leitura.close();
+            }
+            else
+            {
+                cout << "Nenhum relatório encontrado." << endl;
+            }
+        }
 
- do
+        if (opcaoInicial == 3)
+        {
+            cout << "=== SOBRE (SISTEMA) ===" << endl;
+            cout << "Sistema de Notas v4.1" << endl;
+            cout << "Desenvolvido por:  Isa Ferreira da Silva" << endl;
+            cout << "Turma: LOPAL 2026 - SENAI-SP" << endl;
+            cout << endl;
+             return 0;
+             }
+    } while (opcaoInicial != 1);
+  
+    do
     {
         cout << "Quantidade de alunos (1-20): ";
         cin >> qtdAlunos;
@@ -54,7 +73,6 @@ if (leitura.is_open()){
     }
 
     // Notas e médias
-
     do
     {
         cout << "\nQuantidade de disciplinas (1 a 10): " << endl;
