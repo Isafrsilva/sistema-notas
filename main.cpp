@@ -2,35 +2,36 @@
 #include <string>
 #include <fstream>
 #include <windows.h>
+#include <ctime>
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(65001);
+ SetConsoleOutputCP(65001);
 
-    // Entrada (declarar variaveis)
+    // ENTRADA (declara as variáveis)
     string nomes[20];
     int qtdAlunos;
-    float notas[20][10];
+    float notas[20][5];
     float media[20];
-    int qntDisciplinas;
+    int qtdDisciplinas;
     int opcaoInicial;
 
-    // Procesamento
-    // LEITURA DE ALUNOS (Commit 1)
-    cout << "==== SISTEMA DE NOTAS v4.1 ====" << endl;
-    cout << "1 - Novo relatório" << endl;
-    cout << "2 - Ver relatório" << endl;
-    cout << "3 - Sobre o sistema " << endl;
-    cout << "Escolher uma opção: " << endl;
-    cin >> opcaoInicial;
-
+    // PROCESSAM4NTO
+    // leitura de alunos( Comit 1)
     do
     {
-        // Leitura de arquivo
+        cout << "===== SISTEMA DE NOTAS v4.1 =====" << endl;
+        cout << "1 - Novo Relatorio" << endl;
+        cout << "2 - Ver relatorio salvo" << endl;
+        cout << "3 - Sobre o sistema" << endl;
+        cout << "Escolha uma opacao: " << endl;
+        cin >> opcaoInicial;
+
+        // LEITURA DE ARQUIVO (COMIT 5)
         if (opcaoInicial == 2)
         {
-            ifstream leitura("relatório.txt");
+            ifstream leitura("Relatorio.txt");
             if (leitura.is_open())
             {
                 string linha;
@@ -43,47 +44,47 @@ int main()
             }
             else
             {
-                cout << "Nenhum relatório encontrado." << endl;
+                cout << "Nenhum relatorio encontrado." << endl;
             }
         }
 
         if (opcaoInicial == 3)
         {
-            cout << "=== SOBRE (SISTEMA) ===" << endl;
-            cout << "Sistema de Notas v4.1" << endl;
-            cout << "Desenvolvido por:  Isa Ferreira da Silva" << endl;
-            cout << "Turma: LOPAL 2026 - SENAI-SP" << endl;
+            cout << "\n=== SOBRE O SISTEMA ===" << endl;
+            cout << "Sistemas de notas v4.0" << endl;
+            cout << "Desenvolvido por: Isa Ferreira da Silva" << endl;
+            cout << " Turma: LOPAL 2026 - SENAI-SP" << endl;
             cout << endl;
-             return 0;
-             }
+        }
+
     } while (opcaoInicial != 1);
-  
+
     do
     {
-        cout << "Quantidade de alunos (1-20): ";
+        cout << "Qunatidade de alunos ( 1 a 20): ";
         cin >> qtdAlunos;
     } while (qtdAlunos < 1 || qtdAlunos > 20);
 
-    cin.ignore();
+    cin.ignore(); // se tiver coisa separada ele ignora
 
     for (int i = 0; i < qtdAlunos; i++)
     {
-        cout << "Nome do aluno: " << i + 1 << ": ";
-        getline(cin, nomes[i]);
+        cout << "Nome do Aluno: " << i + 1 << ": ";
+        getline(cin, nomes[i]); 
     }
 
-    // Notas e médias
+    // notas e medias (comit 2)
     do
     {
-        cout << "\nQuantidade de disciplinas (1 a 10): " << endl;
-        cin >> qntDisciplinas;
-    } while (qntDisciplinas < 1 || qntDisciplinas > 10);
+        cout << "Quantiade de disciplinas ( 1 a 10 ): " << endl;
+        cin >> qtdDisciplinas;
+    } while (qtdDisciplinas < 1 || qtdDisciplinas > 10);
 
-    for (int i = 0; i < qtdAlunos; i++)
+    for (int i = 0; i < qtdDisciplinas; i++)
     {
         cout << "\nNotas de " << nomes[i] << ":" << endl;
         float soma = 0;
-        for (int j = 0; j < qntDisciplinas; j++)
+        for (int j = 0; j < qtdDisciplinas; j++)
         {
             do
             {
@@ -92,33 +93,33 @@ int main()
             } while (notas[i][j] < 1 || notas[i][j] > 10);
             soma += notas[i][j];
         }
-        media[i] = soma / qntDisciplinas;
-    }
-    // saída
-    cout << "\nAlunos cadastrados:" << endl;
-    for (int i = 0; i < qtdAlunos; i++)
-    {
-        cout << "  " << i + 1 << ". " << nomes[i] << endl;
+        media[i] = soma / qtdDisciplinas;
     }
 
-    // Classificação e relatório
+    // SAÍDA
 
-    cout << "\n==== RELATÓRIO ====" << endl;
-
-    int aprovados = 0, recuperação = 0, reprovados = 0;
-
+    cout << "\nAlunos Cadastrados: " << endl;
     for (int i = 0; i < qtdAlunos; i++)
     {
-        cout << nomes[i] << " - Média: " << media[i] << " - ";
+        cout << " " << i + 1 << ". " << nomes[i] << endl;
+    }
+
+    // classificaçãoe relatori (comit 3)
+    cout << "\n======Relatorio ========" << endl;
+    int aprovados = 0, recuperaçao = 0, reprovados = 0;
+
+    for (int i = 0; i < qtdDisciplinas; i++)
+    {
+        cout << nomes[i] << " - Media: " << media[i] << " - ";
         if (media[i] >= 7)
         {
-            cout << "Aprovados" << endl;
+            cout << "Aprovado" << endl;
             aprovados++;
         }
         else if (media[i] >= 5)
         {
-            cout << "Recuperação" << endl;
-            recuperação++;
+            cout << "Recuperaçao: " << endl;
+            recuperaçao++;
         }
         else
         {
@@ -126,40 +127,44 @@ int main()
             reprovados++;
         }
     }
-    cout << "\nResumo: " << aprovados << "Aprovados, " << recuperação << "Recuperação, " << reprovados << "reprovados.";
 
-    // Salvar em arquivo
+    cout << "\nResumo: " << aprovados << "Aprovados, " << recuperaçao << "Recuperaçao, " << reprovados << "Reprovados, " << endl;
 
     ofstream arquivo("relatorio.txt");
 
     if (arquivo.is_open())
     {
-        arquivo << "=== RELATORIO ===" << endl;
+        // Dentro da parte que salva o arquivo:
+        time_t agora = time(0);
+        char *dataHora = ctime(&agora);
+        arquivo << "Data do relatorio: " << dataHora << endl;
+       
+        arquivo << "====RELATORIO====" << endl;
         for (int i = 0; i < qtdAlunos; i++)
         {
-            arquivo << nomes[i] << " - Média:" << media[i] << " - ";
+            arquivo << nomes[i] << " - Média: " << media[i] << " - ";
             if (media[i] >= 7)
             {
                 arquivo << "Aprovado" << endl;
             }
             else if (media[i] >= 5)
             {
-                arquivo << "Recuperação" << endl;
+                arquivo << "Recuperaçao" << endl;
             }
             else
             {
                 arquivo << "Reprovado" << endl;
             }
         }
-        arquivo << "\nResumo: " << aprovados << " aprovados, " << recuperação << "em recuperação" << reprovados << "reprovados" << endl;
+        arquivo << "\nResumo: " << aprovados << "aprovados, " << recuperaçao << "em recuperaçao" << reprovados << "reporvados" << endl;
 
         arquivo.close();
-        cout << "\nRelatório salvo em relatorio.txt" << endl;
+        cout << "\nRelatório sem em relatorio.txt" << endl;
     }
     else
     {
-        cout << "Erro ao criar arquivo." << endl;
+        cout << "Erro ao criar arquivo. " << endl;
     }
-
     return 0;
 }
+
